@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Personal Data Sheet Output</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffd4d4;
+      padding: 20px;
+    }
+    .form-container {
+      background: #fdabab;
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 10px;
+      font-size: 1.1em;
+    }
+    .label {
+      font-weight: bold;
+      color: #000000;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <h1>Personal Data Sheet</h1>
+  <div id="outputData"></div>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  document.getElementById('outputData').innerHTML = `
+    <h2>Submitted Information</h2>
+    <ul>
+      <li><span class="label">First Name:</span> ${params.get('firstName') || ''}</li>
+      <li><span class="label">Middle Name:</span> ${params.get('middleName') || ''}</li>
+      <li><span class="label">Last Name:</span> ${params.get('lastName') || ''}</li>
+      <li><span class="label">Date of Birth:</span> ${params.get('dob') || ''}</li>
+      <li><span class="label">Birth Location:</span> ${params.get('birthLocation') || ''}</li>
+      <li><span class="label">Gender:</span> ${params.get('gender') || ''}</li>
+      <li><span class="label">Civil Status:</span> ${params.get('civilStatus') || ''}</li>
+      <li><span class="label">Nationality:</span> ${params.get('nationality') || ''}</li>
+      <li><span class="label">Religion:</span> ${params.get('religion') || ''}</li>
+      <li><span class="label">Contact Number:</span> ${params.get('contactNumber') || ''}</li>
+      <li><span class="label">Email Address:</span> ${params.get('email') || ''}</li>
+      <li><span class="label">Home Address:</span> ${params.get('homeAddress') || ''}</li>
+      <li><span class="label">Emergency Contact:</span> ${params.get('emergencyContact') || ''}</li>
+      <li><span class="label">Username:</span> ${params.get('username') || ''}</li>
+    </ul>
+  `;
+</script>
+
+</body>
+</html>
